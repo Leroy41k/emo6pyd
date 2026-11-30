@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Статьи - Братикова Анна</title>
-  <link rel="stylesheet" href="css/style.css?v=20260707-lecture-accordion">
+  <link rel="stylesheet" href="css/style.css?v=20261130-content-1">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -74,17 +74,6 @@
         </article>
       </div>
     </section>
-
-    <section class="lectures-section hidden" id="lecturesSection">
-      <div class="lectures-inner">
-        <div class="lectures-head">
-          <div class="section-label">&#1042;&#1080;&#1076;&#1077;&#1086;&#1084;&#1072;&#1090;&#1077;&#1088;&#1080;&#1072;&#1083;&#1099;</div>
-          <h2>&#1051;&#1077;&#1082;&#1094;&#1080;&#1080; &#1076;&#1083;&#1103; &#1088;&#1086;&#1076;&#1080;&#1090;&#1077;&#1083;&#1077;&#1081;</h2>
-          <p>&#1055;&#1086;&#1085;&#1103;&#1090;&#1085;&#1099;&#1077; &#1088;&#1072;&#1079;&#1073;&#1086;&#1088;&#1099; &#1086; &#1088;&#1077;&#1095;&#1077;&#1074;&#1086;&#1084; &#1088;&#1072;&#1079;&#1074;&#1080;&#1090;&#1080;&#1080;, &#1086;&#1073;&#1091;&#1095;&#1077;&#1085;&#1080;&#1080; &#1080; &#1087;&#1086;&#1076;&#1076;&#1077;&#1088;&#1078;&#1082;&#1077; &#1088;&#1077;&#1073;&#1105;&#1085;&#1082;&#1072; &#1076;&#1086;&#1084;&#1072;.</p>
-        </div>
-        <div class="lecture-problems" id="lecturesTrack" aria-label="&#1051;&#1077;&#1082;&#1094;&#1080;&#1080; &#1076;&#1083;&#1103; &#1088;&#1086;&#1076;&#1080;&#1090;&#1077;&#1083;&#1077;&#1081;"></div>
-      </div>
-    </section>
   </main>
 
   <footer>
@@ -100,11 +89,9 @@
       <a href="#" aria-label="WhatsApp">WA</a>
       <a href="#" aria-label="ВКонтакте">VK</a>
     </div>
-  </footer>
-
+  </footer>  <script src="js/public-content.js"></script>
   <script>
     const articlesGrid = document.getElementById('articlesGrid');
-    const fallbackArticlesHtml = articlesGrid.innerHTML;
 
     function escapeHtml(value) {
       return String(value ?? '')
@@ -116,35 +103,21 @@
     }
 
     function renderArticles(articles) {
-      if (!Array.isArray(articles) || articles.length === 0) {
-        articlesGrid.innerHTML = fallbackArticlesHtml;
-        return;
-      }
-
       articlesGrid.innerHTML = articles.map(article => `
         <article class="article-card">
           <span class="article-tag">${escapeHtml(article.tag || 'Статья')}</span>
           <h2>${escapeHtml(article.title || '')}</h2>
           <p>${escapeHtml(article.summary || '')}</p>
-          <span class="article-status">${escapeHtml(article.status || 'Опубликовано')}</span>
+          <div class="article-card-footer">
+            <span class="article-status">${escapeHtml(article.status || 'Опубликовано')}</span>
+            <a class="article-read-link" href="article.html?slug=${encodeURIComponent(article.slug)}">Читать</a>
+          </div>
         </article>
       `).join('');
     }
 
-    async function loadArticles() {
-      try {
-        const res = await fetch('backend/api.php?action=articles');
-        if (!res.ok) throw new Error('Не удалось загрузить статьи');
-        const data = await res.json();
-        renderArticles(data?.data?.articles || []);
-      } catch (error) {
-        articlesGrid.innerHTML = fallbackArticlesHtml;
-      }
-    }
-
-    loadArticles();
-
+    renderArticles(window.PUBLIC_ARTICLES || []);
   </script>
-  <script src="main.js?v=20260707-text-key-sync"></script>
+  <script src="main.js?v=20261130-content-1"></script>
 </body>
 </html>

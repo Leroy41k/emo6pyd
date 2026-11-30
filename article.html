@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Статья — Братикова Анна</title>
+  <link rel="stylesheet" href="css/style.css?v=20261130-content-1">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a class="logo" href="index.html#home" aria-label="На главную">
+        <div class="logo-icon">А</div>
+        <div class="logo-text">
+          <div class="name">Братикова Анна</div>
+          <div class="sub">Логопед, дефектолог, афазиолог</div>
+        </div>
+      </a>
+      <button class="burger" id="burger" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="about.html" class="nav-link">О специалисте</a></li>
+        <li><a href="index.html#intro" class="nav-link">Знакомство</a></li>
+        <li><a href="index.html#process" class="nav-link">Занятия</a></li>
+        <li><a href="services.html" class="nav-link">Услуги</a></li>
+        <li><a href="articles.html" class="nav-link active">Статьи</a></li>
+        <li><a href="index.html#children" class="nav-link">Детям</a></li>
+        <li><a href="index.html#adults" class="nav-link">Взрослым</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <section class="article-reader" id="articleReader" aria-live="polite">
+      <p class="article-reader-state">Загружаем статью…</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-logo">
+      <div class="logo-icon footer-logo-icon">А</div>
+      <div>
+        <div class="footer-name">Братикова Анна</div>
+        <div class="footer-sub">Коррекционный педагог, логопед, дефектолог, афазиолог</div>
+      </div>
+    </div>
+    <div class="footer-legal">Материалы сайта носят информационный характер и не заменяют очную консультацию специалиста.</div>
+  </footer>  <script src="js/public-content.js"></script>
+  <script>
+    const reader = document.getElementById('articleReader');
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function renderArticle(article) {
+      document.title = `${article.title} — Братикова Анна`;
+      const paragraphs = String(article.content || article.summary || '')
+        .split(/\n\s*\n/)
+        .map(text => text.trim())
+        .filter(Boolean)
+        .map(text => `<p>${escapeHtml(text).replaceAll('\n', '<br>')}</p>`)
+        .join('');
+
+      reader.innerHTML = `
+        <a class="article-back" href="articles.html">← Все статьи</a>
+        <div class="article-reader-meta"><span class="article-tag">${escapeHtml(article.tag || 'Статья')}</span></div>
+        <h1>${escapeHtml(article.title || '')}</h1>
+        <p class="article-reader-summary">${escapeHtml(article.summary || '')}</p>
+        <div class="article-reader-content">${paragraphs}</div>
+      `;
+    }
+
+    const slug = new URLSearchParams(window.location.search).get('slug') || '';
+    const article = (window.PUBLIC_ARTICLES || []).find(item => item.slug === slug);
+    if (article) {
+      renderArticle(article);
+    } else {
+      reader.innerHTML = '<div class="article-reader-state">Статья не найдена. <a href="articles.html">Вернуться к списку статей</a>.</div>';
+    }
+  </script>
+  <script src="main.js?v=20261130-content-1"></script>
+</body>
+</html>

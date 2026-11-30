@@ -1,5 +1,13 @@
+# Only the static user-facing version is published here.
 admin.html
 backend/
-my-site/
-local-server*.log
+defektolog-private/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.bak
+*.env
+*.ini
 local-server.js
+images/uploads/
