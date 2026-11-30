@@ -1006,8 +1006,9 @@ section { padding: 80px 32px; }
   margin-bottom: 18px;
 }
 .bio-identity img {
-  width: 112px;
-  height: 150px;
+  width: clamp(210px, 24vw, 300px);
+  height: auto;
+  aspect-ratio: 2 / 3;
   flex: 0 0 auto;
   display: block;
   object-fit: cover;
@@ -1510,16 +1511,9 @@ section { padding: 80px 32px; }
   max-width: 1000px;
   margin: 0 auto;
 }
-.about-photo {
-  width: 100%;
-  aspect-ratio: 3/4;
-  max-height: 460px;
-  background-image: url("../images/portraits/portrait-anna-01.png");
-  background-size: cover;
-  background-position: center 30%;
-  border-radius: var(--radius-lg);
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: var(--shadow-lg);
+.about-grid-no-photo {
+  grid-template-columns: minmax(0, 880px);
+  justify-content: center;
 }
 .about-title {
   font-family: 'Playfair Display', serif;
@@ -2194,8 +2188,6 @@ footer {
   .specialist-metric {
     max-width: 100%;
   }
-  .about-photo { max-height: 280px; aspect-ratio: auto; }
-
   /* Process */
   .process-steps { grid-template-columns: 1fr 1fr; gap: 32px; }
   .reviews-track { grid-auto-columns: minmax(250px, 42vw); }
@@ -2224,13 +2216,18 @@ footer {
   .service-card .price-row { grid-column: 1; }
   .page-hero { padding: 56px 16px 36px; }
   .bio-identity {
-    align-items: flex-start;
-    gap: 14px;
+    align-items: center;
+    flex-direction: column;
+    gap: 18px;
   }
   .bio-identity img {
-    width: 82px;
-    height: 112px;
+    width: clamp(200px, 70vw, 260px);
+    height: auto;
+    aspect-ratio: 2 / 3;
     border-radius: 16px;
+  }
+  .bio-identity h1 {
+    text-align: center;
   }
   .soft-list,
   .certificate-grid {
@@ -2307,7 +2304,6 @@ footer {
   }
 
   /* About */
-  .about-photo { max-height: 220px; }
   .specialist-metric {
     grid-template-columns: 1fr;
     gap: 8px;
