@@ -620,6 +620,15 @@ section { padding: 80px 32px; }
   border-radius: calc(var(--radius-md) - 8px);
   box-shadow: 0 16px 34px rgba(47,74,50,.12);
 }
+.section-visual img.portrait-anna-02 {
+  object-position: center 30%;
+}
+.section-visual img.portrait-anna-03 {
+  object-position: center 34%;
+}
+.section-visual img.portrait-anna-04 {
+  object-position: center 28%;
+}
 .section-visual div {
   padding: 8px 10px;
 }
@@ -989,6 +998,26 @@ section { padding: 80px 32px; }
   grid-template-columns: minmax(0, 1fr) 340px;
   gap: 48px;
   align-items: center;
+}
+.bio-identity {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 18px;
+}
+.bio-identity img {
+  width: 112px;
+  height: 150px;
+  flex: 0 0 auto;
+  display: block;
+  object-fit: cover;
+  object-position: center 28%;
+  border: 3px solid rgba(255,255,255,.82);
+  border-radius: 22px;
+  box-shadow: 0 14px 32px rgba(47,74,50,.16);
+}
+.bio-identity h1 {
+  margin: 0;
 }
 .bio-card {
   background: rgba(255,255,255,.82);
@@ -1485,9 +1514,9 @@ section { padding: 80px 32px; }
   width: 100%;
   aspect-ratio: 3/4;
   max-height: 460px;
-  background-image: url("../images/portraits/portrait-main.jpg");
+  background-image: url("../images/portraits/portrait-anna-01.png");
   background-size: cover;
-  background-position: center;
+  background-position: center 30%;
   border-radius: var(--radius-lg);
   display: flex; align-items: center; justify-content: center;
   box-shadow: var(--shadow-lg);
@@ -2194,6 +2223,15 @@ footer {
   .service-card p,
   .service-card .price-row { grid-column: 1; }
   .page-hero { padding: 56px 16px 36px; }
+  .bio-identity {
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .bio-identity img {
+    width: 82px;
+    height: 112px;
+    border-radius: 16px;
+  }
   .soft-list,
   .certificate-grid {
     grid-template-columns: 1fr;
